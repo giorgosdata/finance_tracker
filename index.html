@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Finance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <h1>💸 Finance Tracker</h1>
+
+    <!-- Month navigation + summary -->
+    <div class="top-row">
+      <div class="month-nav">
+        <button id="prevMonthBtn">‹</button>
+        <span id="monthLabel"></span>
+        <button id="nextMonthBtn">›</button>
+        <button id="currentMonthBtn" class="secondary">This month</button>
+      </div>
+
+      <div class="summary-cards">
+        <div class="card summary income">
+          <span class="label">Income</span>
+          <span id="sumIncome" class="value">€0.00</span>
+        </div>
+        <div class="card summary expense">
+          <span class="label">Expenses</span>
+          <span id="sumExpense" class="value">€0.00</span>
+        </div>
+        <div class="card summary balance">
+          <span class="label">Balance</span>
+          <span id="sumBalance" class="value">€0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Savings goal -->
+    <div class="card goal-card">
+      <h2>Savings goal (per month)</h2>
+      <div class="goal-row">
+        <div class="field">
+          <label>Goal amount</label>
+          <input id="goalAmountInput" type="number" step="0.01" min="0" placeholder="e.g. 300">
+        </div>
+        <button id="saveGoalBtn">Save goal</button>
+      </div>
+      <div class="goal-status-wrapper">
+        <div class="goal-bar-bg">
+          <div id="goalBarFill" class="goal-bar-fill"></div>
+        </div>
+        <div id="goalStatus" class="goal-status-text small"></div>
+      </div>
+    </div>
+
+    <!-- Add transaction -->
+    <div class="card form-card">
+      <h2>Add transaction</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Date</label>
+          <input id="dateInput" type="date">
+        </div>
+        <div class="field">
+          <label>Type</label>
+          <select id="typeInput">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <input id="categoryInput" placeholder="e.g. Salary, Food, Rent">
+        </div>
+        <div class="field">
+          <label>Amount</label>
+          <input id="amountInput" type="number" step="0.01" min="0">
+        </div>
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <input id="descInput" placeholder="Optional note">
+      </div>
+      <button id="addBtn">Add</button>
+      <div id="formError" class="error"></div>
+    </div>
+
+    <!-- Category summary -->
+    <div class="card">
+      <h2>By category (this month)</h2>
+      <div id="categoryList" class="category-list"></div>
+    </div>
+
+    <!-- Transactions list -->
+    <div class="card">
+      <div class="list-header">
+        <h2>Transactions</h2>
+        <div class="filter-row">
+          <label>Filter</label>
+          <select id="filterType">
+            <option value="all">All</option>
+            <option value="income">Only income</option>
+            <option value="expense">Only expenses</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="txTable" class="tx-table"></div>
+    </div>
+
+    <p class="footer">
+      Built with Python & JS • local finance tool 🧮
+    </p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
